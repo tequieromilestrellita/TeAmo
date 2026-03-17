@@ -1,0 +1,172 @@
+:root {
+    --rojo-profundo: #941b2c;
+    --oro-suave: #c5a059;
+    --negro-noche: #0a0a0a;
+    --blanco-papel: #e0e0e0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--negro-noche);
+    color: var(--blanco-papel);
+    font-family: 'Playfair Display', serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Corazones animados */
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    top: -20px;
+    color: var(--rojo-profundo);
+    font-size: 1.5rem;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Estructura del Libro */
+.book-frame {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 800px;
+    height: 650px;
+    background: rgba(15, 15, 15, 0.98);
+    border: 1px solid #222;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+    padding: 60px;
+    display: none;
+    overflow-y: auto;
+    animation: fadeIn 1.2s ease;
+}
+
+.page-content.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tipografía */
+.titulo-principal {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--rojo-profundo);
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.subtitulo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8rem;
+    color: var(--oro-suave);
+    text-align: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.texto-romantico {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.texto-romantico.center { text-align: center; }
+
+.firma {
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: var(--rojo-profundo);
+    margin-top: 30px;
+}
+
+/* Fotos y Slideshow */
+.photo-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.foto-portada {
+    max-width: 280px;
+    border: 12px solid #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transform: rotate(-1deg);
+}
+
+.slideshow-frame {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: #000;
+    border: 4px solid #fff;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+/* Botones de navegación */
+.nav-container {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    border-top: 1px solid #222;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--rojo-profundo);
+    color: var(--rojo-profundo);
+    padding: 10px 25px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.4s;
+}
+
+.nav-btn:hover {
+    background: var(--rojo-profundo);
+    color: white;
+}

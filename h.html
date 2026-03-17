@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avisos para Aletta</title>
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+    font-family:sans-serif;
+  }
+
+  #popup {
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    background:#222;
+    color:white;
+    padding:30px 40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 25px red;
+  }
+
+  #popup button {
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:red;
+    color:white;
+    font-size:1.1rem;
+    cursor:pointer;
+  }
+
+  #popup button:hover{
+    background:#ff4d4d;
+    transform:scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<div id="popup">
+  <div id="mensaje">Mensaje</div>
+  <button id="okBtn">OK</button>
+</div>
+
+<script>
+  const popup = document.getElementById('popup');
+  const mensajeDiv = document.getElementById('mensaje');
+  const btn = document.getElementById('okBtn');
+
+  const mensajes = [
+    "Aletta, porque me gustas…",
+    "Razón 1: Tu sonrisa ilumina todo 💖",
+    "Razón 2: Siempre me haces reír 😄",
+    "Razón 3: Eres muy amable y dulce 🌸",
+    "Razón 4: Tu forma de pensar me inspira 💡",
+    "Razón 5: Me gusta cómo ves la vida ✨",
+    "Razón 6: Tu mirada tiene magia 😍",
+    "Razón 7: Me encanta cuando hablas de tus sueños 🌈",
+    "Razón 8: Eres valiente y fuerte 💪",
+    "Razón 9: Siempre me apoyas 🙌",
+    "Razón 10: Simplemente, eres tú 💖",
+    "💖 Eso es todo 💖"
+  ];
+
+  let i = 0;
+
+  // Mostrar primer popup
+  popup.style.display = "block";
+  mensajeDiv.innerText = mensajes[i];
+
+  btn.addEventListener('click', () => {
+    i++;
+    if(i < mensajes.length){
+      mensajeDiv.innerText = mensajes[i];
+    } else {
+      popup.style.display = "none"; // Cierra el popup al final
+    }
+  });
+</script>
+
+</body>
+</html>
